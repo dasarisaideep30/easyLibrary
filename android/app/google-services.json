@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "918660830321",
+    "project_id": "easy-library-9d41b",
+    "storage_bucket": "easy-library-9d41b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:918660830321:android:5ad2fdbb81ae15c20c77d0",
+        "android_client_info": {
+          "package_name": "com.libsystem.library_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBAee8BQooXo3SlhQMmJ427efWoG9YczuQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
