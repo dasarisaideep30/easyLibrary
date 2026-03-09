@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../domain/providers/auth_provider.dart';
 import 'package:google_fonts/google_fonts.dart';
+
+import '../../data/models/app_user.dart'; 
+import '../../domain/providers/auth_provider.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -19,10 +21,30 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Future<void> _login() async {
     setState(() => _isLoading = true);
     try {
-      await ref.read(authRepositoryProvider).signIn(
-        _emailController.text.trim(),
-        _passwordController.text.trim(),
-      );
+      final appUser = await ref.read(authRepositoryProvider).signIn(
+            _emailController.text.trim(),
+            _passwordController.text.trim(),
+          );
+
+      if (!mounted) return;
+
+      if (appUser != null) {
+        // Navigate based on user role
+        if (appUser.role == UserRole.admin) {
+          context.go('/admin');
+        } else {
+          context.go('/user');
+        }
+      } else {
+        // Handle case where sign-in returns null (e.g., wrong credentials)
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Invalid email or password.'),
+            backgroundColor: Colors.redAccent,
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+      }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(

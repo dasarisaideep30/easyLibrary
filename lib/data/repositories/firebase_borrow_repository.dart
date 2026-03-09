@@ -47,4 +47,9 @@ class FirebaseBorrowRepository implements BorrowRepository {
   Future<void> updateBorrowStatus(String id, BorrowStatus status) {
     return _firestore.collection('borrow_records').doc(id).update({'status': status.name});
   }
+
+  @override
+  Future<void> deleteBorrowRecord(String id) {
+    return _firestore.collection('borrow_records').doc(id).delete();
+  }
 }

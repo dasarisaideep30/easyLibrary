@@ -7,4 +7,5 @@ abstract class BorrowRepository {
   Future<void> borrowBook(BorrowRecord record);
   Future<void> returnBook(String recordId, DateTime returnedAt);
   Future<void> updateBorrowStatus(String id, BorrowStatus status);
+  Future<void> deleteBorrowRecord(String id);
 }

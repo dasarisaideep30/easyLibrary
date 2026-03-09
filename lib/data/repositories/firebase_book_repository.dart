@@ -1,10 +1,16 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../domain/providers/auth_provider.dart';
 import '../../domain/repositories/book_repository.dart';
 import '../models/book.dart';
 import '../models/borrow_record.dart';
+import '../models/app_user.dart';
 
 class FirebaseBookRepository implements BookRepository {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  final Ref _ref;
+
+  FirebaseBookRepository(this._ref);
 
   @override
   Stream<List<Book>> getBooks() {
@@ -24,22 +30,23 @@ class FirebaseBookRepository implements BookRepository {
   }
 
   @override
-  Future<void> addBook(Book book) {
+  Future<void> addBook(Book book) async {
+    await _checkAdmin();
     return _firestore.collection('books').doc(book.id).set(book.toJson());
   }
 
   @override
-  Future<void> updateBook(Book book) {
+  Future<void> updateBook(Book book) async {
+    await _checkAdmin();
     return _firestore.collection('books').doc(book.id).update(book.toJson());
   }
 
   @override
-  Future<void> deleteBook(String id) {
+  Future<void> deleteBook(String id) async {
+    await _checkAdmin();
     return _firestore.collection('books').doc(id).delete();
   }
 
-  /// Issues a book to a user atomically via Firestore transaction.
-  /// Decrements availableCopies, updates status, creates a borrow record.
   Future<void> issueBook({
     required String bookId,
     required String userId,
@@ -60,13 +67,11 @@ class FirebaseBookRepository implements BookRepository {
       final newAvailable = book.availableCopies - 1;
       final newStatus = newAvailable == 0 ? BookStatus.borrowed : BookStatus.available;
 
-      // Update book
       transaction.update(bookRef, {
         'availableCopies': newAvailable,
         'status': newStatus.name,
       });
 
-      // Create borrow record
       final now = DateTime.now();
       final record = BorrowRecord(
         id: borrowRef.id,
@@ -80,7 +85,6 @@ class FirebaseBookRepository implements BookRepository {
     });
   }
 
-  /// Returns a book atomically — increments availableCopies and closes borrow record.
   Future<void> returnIssuedBook({
     required String bookId,
     required String borrowRecordId,
@@ -114,5 +118,12 @@ class FirebaseBookRepository implements BookRepository {
         .where('title', isLessThanOrEqualTo: '$query\uf8ff')
         .get();
     return snapshot.docs.map((doc) => Book.fromJson(doc.data())).toList();
+  }
+
+  Future<void> _checkAdmin() async {
+    final user = await _ref.read(currentUserProvider.future);
+    if (user?.role != UserRole.admin) {
+      throw Exception('You do not have permission to perform this action.');
+    }
   }
 }

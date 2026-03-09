@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../domain/providers/book_provider.dart';
-import '../../domain/providers/reservation_provider.dart';
-import '../../domain/providers/borrow_provider.dart';
-import '../../data/models/book.dart';
-import '../../data/models/app_user.dart';
-import '../../domain/providers/auth_provider.dart';
-import 'book_details_screen.dart';
-import 'my_library_screen.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../data/models/app_user.dart';
+import '../../data/models/book.dart';
+import '../../domain/providers/auth_provider.dart';
+import '../../domain/providers/book_provider.dart';
+import '../../domain/providers/borrow_provider.dart';
+import '../../domain/providers/reservation_provider.dart';
+import 'widgets.dart';
 
 class UserHomeScreen extends ConsumerStatefulWidget {
   const UserHomeScreen({super.key});
@@ -335,7 +334,18 @@ class _LibraryContentState extends ConsumerState<_LibraryContent>
                         separatorBuilder: (_, __) => const SizedBox(height: 16),
                         itemBuilder: (context, index) {
                           final r = reservations[index];
-                          return ReservationTile(resId: r.id, bookId: r.bookId, expiryDate: r.expiryAt);
+                          return ReservationTile(
+                            resId: r.id, 
+                            bookId: r.bookId, 
+                            expiryDate: r.expiryAt,
+                            onCancel: () async {
+                              final book = await ref.read(bookByIdProvider(r.bookId).future);
+                              if (book != null) {
+                                await ref.read(reservationRepositoryProvider).deleteReservation(r.id);
+                                await ref.read(bookRepositoryProvider).updateBook(book.copyWith(status: BookStatus.available));
+                              }
+                            },
+                          );
                         },
                       ),
                 loading: () => const Center(child: CircularProgressIndicator(color: Color(0xFF8B5CF6))),
@@ -390,12 +400,7 @@ class BookCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => BookDetailsScreen(bookId: book.id)),
-        );
-      },
+      onTap: () => context.go('/user/book/${book.id}'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

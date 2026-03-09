@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:uuid/uuid.dart';
 import '../../domain/providers/book_provider.dart';
 import '../../domain/providers/reservation_provider.dart';
 import '../../data/models/book.dart';
 import '../../data/models/reservation.dart';
 import '../../domain/providers/auth_provider.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../data/models/favorite.dart';
+import '../../domain/providers/favorite_provider.dart';
 
 class BookDetailsScreen extends ConsumerWidget {
   final String bookId;
@@ -15,6 +19,7 @@ class BookDetailsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final bookAsync = ref.watch(bookByIdProvider(bookId));
     final currentUser = ref.watch(authStateProvider).value;
+    final isFavorite = ref.watch(isFavoriteProvider(currentUser?.uid ?? '', bookId));
 
     return Scaffold(
       backgroundColor: const Color(0xFF020617),
@@ -55,12 +60,28 @@ class BookDetailsScreen extends ConsumerWidget {
                   SliverAppBar(
                     leading: IconButton(
                       icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white),
-                      onPressed: () => Navigator.pop(context),
+                      onPressed: () => context.pop(),
                     ),
                     backgroundColor: Colors.transparent,
                     elevation: 0,
                     actions: [
-                      IconButton(icon: const Icon(Icons.favorite_border_rounded, color: Colors.white), onPressed: () {}),
+                      isFavorite.when(
+                        data: (isFav) => IconButton(
+                          icon: Icon(
+                            isFav ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+                            color: isFav ? Colors.red : Colors.white,
+                          ),
+                          onPressed: () => _toggleFavorite(ref, book, currentUser?.uid, isFav),
+                        ),
+                        loading: () => const IconButton(
+                          icon: Icon(Icons.favorite_border_rounded, color: Colors.white),
+                          onPressed: null,
+                        ),
+                        error: (err, stack) => const IconButton(
+                          icon: Icon(Icons.favorite_border_rounded, color: Colors.white),
+                          onPressed: null,
+                        ),
+                      ),
                       const SizedBox(width: 8),
                     ],
                   ),
@@ -126,7 +147,7 @@ class BookDetailsScreen extends ConsumerWidget {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceAround,
                               children: [
-                                _StatItem(label: 'Pages', value: '342'),
+                                _StatItem(label: 'Pages', value: book.pages.toString()),
                                 _StatDivider(),
                                 _StatItem(label: 'Category', value: book.category),
                                 _StatDivider(),
@@ -206,14 +227,34 @@ class BookDetailsScreen extends ConsumerWidget {
     );
   }
 
+  Future<void> _toggleFavorite(WidgetRef ref, Book book, String? userId, bool isCurrentlyFavorite) async {
+    if (userId == null) return;
+
+    final favoriteRepository = ref.read(favoriteRepositoryProvider);
+    const uuid = Uuid();
+
+    if (isCurrentlyFavorite) {
+      await favoriteRepository.removeFavoriteByBookId(userId, book.id);
+    } else {
+      final favorite = Favorite(
+        id: uuid.v4(),
+        userId: userId,
+        bookId: book.id,
+        createdAt: DateTime.now(),
+      );
+      await favoriteRepository.addFavorite(favorite);
+    }
+  }
+
   Future<void> _reserveBook(BuildContext context, WidgetRef ref, Book book, String? userId) async {
     if (userId == null) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Please log in to reserve books.')));
       return;
     }
 
+    const uuid = Uuid();
     final reservation = Reservation(
-      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      id: uuid.v4(),
       bookId: book.id,
       userId: userId,
       reservedAt: DateTime.now(),

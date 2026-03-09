@@ -8,7 +8,7 @@ part 'book_provider.g.dart';
 
 @riverpod
 BookRepository bookRepository(Ref ref) {
-  return FirebaseBookRepository();
+  return FirebaseBookRepository(ref);
 }
 
 @riverpod

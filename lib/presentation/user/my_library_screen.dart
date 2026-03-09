@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../domain/providers/reservation_provider.dart';
-import '../../domain/providers/borrow_provider.dart';
-import '../../data/models/book.dart';
-import '../../domain/providers/book_provider.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../domain/providers/borrow_provider.dart';
+import '../../domain/providers/reservation_provider.dart';
+import '../../domain/providers/book_provider.dart';
+import '../../data/models/book.dart';
+import 'widgets.dart';
 
 class MyLibraryScreen extends ConsumerWidget {
   final VoidCallback? onBack;
@@ -74,7 +75,12 @@ class MyLibraryScreen extends ConsumerWidget {
                         separatorBuilder: (_, __) => const SizedBox(height: 16),
                         itemBuilder: (context, index) {
                           final res = reservations[index];
-                          return ReservationTile(resId: res.id, bookId: res.bookId, expiryDate: res.expiryAt);
+                          return ReservationTile(
+                            resId: res.id, 
+                            bookId: res.bookId, 
+                            expiryDate: res.expiryAt,
+                            onCancel: () => _cancelReservation(context, ref, res.id, res.bookId),
+                          );
                         },
                       ),
                 loading: () => const Center(child: CircularProgressIndicator(color: Color(0xFF8B5CF6))),
@@ -85,6 +91,23 @@ class MyLibraryScreen extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  Future<void> _cancelReservation(BuildContext context, WidgetRef ref, String reservationId, String bookId) async {
+    try {
+      await ref.read(reservationRepositoryProvider).deleteReservation(reservationId);
+      final book = await ref.read(bookByIdProvider(bookId).future);
+      if (book != null) {
+        await ref.read(bookRepositoryProvider).updateBook(book.copyWith(status: BookStatus.available));
+      }
+      if(context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Reservation cancelled.')));
+      }
+    } catch (e) {
+      if(context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Failed to cancel reservation: $e')));
+      }
+    }
   }
 }
 
@@ -103,51 +126,6 @@ class _EmptyState extends StatelessWidget {
           Text(message, style: GoogleFonts.outfit(color: Colors.white.withOpacity(0.3), fontSize: 16)),
         ],
       ),
-    );
-  }
-}
-
-class BorrowTile extends ConsumerWidget {
-  final String borrowId;
-  final String bookId;
-  final DateTime dueDate;
-  const BorrowTile({super.key, required this.borrowId, required this.bookId, required this.dueDate});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final bookAsync = ref.watch(bookByIdProvider(bookId));
-    return bookAsync.when(
-      data: (book) => ListTile(
-        title: Text(book?.title ?? 'Loading...'),
-        subtitle: Text('Due: ${dueDate.toLocal().toString().split(' ')[0]}'),
-        trailing: const Icon(Icons.bookmark),
-      ),
-      loading: () => const ListTile(title: LinearProgressIndicator()),
-      error: (e, s) => ListTile(title: Text('Error loading book')),
-    );
-  }
-}
-
-class ReservationTile extends ConsumerWidget {
-  final String resId;
-  final String bookId;
-  final DateTime expiryDate;
-  const ReservationTile({super.key, required this.resId, required this.bookId, required this.expiryDate});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final bookAsync = ref.watch(bookByIdProvider(bookId));
-    return bookAsync.when(
-      data: (book) => ListTile(
-        title: Text(book?.title ?? 'Loading...'),
-        subtitle: Text('Expires: ${expiryDate.toLocal().toString().split(' ')[0]}'),
-        trailing: IconButton(
-          icon: const Icon(Icons.cancel, color: Colors.grey),
-          onPressed: () => ref.read(reservationRepositoryProvider).deleteReservation(resId),
-        ),
-      ),
-      loading: () => const ListTile(title: LinearProgressIndicator()),
-      error: (e, s) => ListTile(title: Text('Error loading book')),
     );
   }
 }

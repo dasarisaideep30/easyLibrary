@@ -48,7 +48,7 @@ class FirebaseAuthRepository implements AuthRepository {
         uid: credential.user!.uid,
         email: email,
         name: name,
-        role: role,
+        role: UserRole.user,
         createdAt: DateTime.now(),
       );
       await _firestore.collection('users').doc(appUser.uid).set(appUser.toJson());
