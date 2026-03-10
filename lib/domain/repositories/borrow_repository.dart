@@ -1,4 +1,4 @@
-import '../../data/models/borrow_record.dart';
+import 'package:easylib/data/models/borrow_record.dart';
 
 abstract class BorrowRepository {
   Stream<List<BorrowRecord>> getBorrowHistory(String userId);

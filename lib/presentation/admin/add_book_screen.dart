@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/models/book.dart';
-import '../../domain/providers/book_provider.dart';
+import 'package:easylib/data/models/book.dart';
+import 'package:easylib/domain/providers/book_provider.dart';
+import 'package:go_router/go_router.dart';
 
 class AddBookScreen extends ConsumerStatefulWidget {
   const AddBookScreen({super.key});
@@ -38,7 +39,7 @@ class _AddBookScreenState extends ConsumerState<AddBookScreen> {
     try {
       await ref.read(bookRepositoryProvider).addBook(book);
       if (mounted) {
-        Navigator.pop(context);
+        context.pop();
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Book added successfully!')));
       }
     } catch (e) {

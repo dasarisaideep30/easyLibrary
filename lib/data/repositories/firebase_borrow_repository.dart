@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import '../../domain/repositories/borrow_repository.dart';
+import 'package:easylib/domain/repositories/borrow_repository.dart';
 import '../models/borrow_record.dart';
 
 class FirebaseBorrowRepository implements BorrowRepository {

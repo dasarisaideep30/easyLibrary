@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import '../../data/models/borrow_record.dart';
-import '../../data/repositories/firebase_borrow_repository.dart';
-import '../../domain/repositories/borrow_repository.dart';
+import 'package:easylib/data/models/borrow_record.dart';
+import 'package:easylib/data/repositories/firebase_borrow_repository.dart';
+import 'package:easylib/domain/repositories/borrow_repository.dart';
 import 'auth_provider.dart';
 
 part 'borrow_provider.g.dart';

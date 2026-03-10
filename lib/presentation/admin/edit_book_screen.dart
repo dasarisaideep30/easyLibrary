@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../data/models/book.dart';
-import '../../domain/providers/book_provider.dart';
+import 'package:easylib/data/models/book.dart';
+import 'package:easylib/domain/providers/book_provider.dart';
+import 'package:go_router/go_router.dart';
 
 class EditBookScreen extends ConsumerStatefulWidget {
   final Book book;
@@ -70,7 +71,7 @@ class _EditBookScreenState extends ConsumerState<EditBookScreen> {
     try {
       await ref.read(bookRepositoryProvider).updateBook(updatedBook);
       if (mounted) {
-        Navigator.pop(context);
+        context.pop();
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Book updated successfully!')),
         );
@@ -93,7 +94,7 @@ class _EditBookScreenState extends ConsumerState<EditBookScreen> {
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white),
-          onPressed: () => Navigator.pop(context),
+          onPressed: () => context.pop(),
         ),
         title: Text(
           'Edit Title',

@@ -6,11 +6,8 @@ part of 'favorite_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-// GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint, type=warning
-
 @ProviderFor(favoriteRepository)
-final favoriteRepositoryProvider = FavoriteRepositoryProvider._();
+const favoriteRepositoryProvider = FavoriteRepositoryProvider._();
 
 final class FavoriteRepositoryProvider
     extends
@@ -20,7 +17,7 @@ final class FavoriteRepositoryProvider
           FavoriteRepository
         >
     with $Provider<FavoriteRepository> {
-  FavoriteRepositoryProvider._()
+  const FavoriteRepositoryProvider._()
     : super(
         from: null,
         argument: null,
@@ -55,10 +52,10 @@ final class FavoriteRepositoryProvider
 }
 
 String _$favoriteRepositoryHash() =>
-    r'f3ac328bd5135a67960b5bab607dbee67c6f719a';
+    r'e83d189a1724d493aa15940ec643616f8d2cfeae';
 
 @ProviderFor(favorites)
-final favoritesProvider = FavoritesFamily._();
+const favoritesProvider = FavoritesFamily._();
 
 final class FavoritesProvider
     extends
@@ -68,7 +65,7 @@ final class FavoritesProvider
           Stream<List<Favorite>>
         >
     with $FutureModifier<List<Favorite>>, $StreamProvider<List<Favorite>> {
-  FavoritesProvider._({
+  const FavoritesProvider._({
     required FavoritesFamily super.from,
     required String super.argument,
   }) : super(
@@ -112,11 +109,11 @@ final class FavoritesProvider
   }
 }
 
-String _$favoritesHash() => r'04384aa00c9498c2ec15f1b2d7ea0daf96af7f39';
+String _$favoritesHash() => r'3f5c0f6b555fec77bd81071610e20f8d7e3c8c26';
 
 final class FavoritesFamily extends $Family
     with $FunctionalFamilyOverride<Stream<List<Favorite>>, String> {
-  FavoritesFamily._()
+  const FavoritesFamily._()
     : super(
         retry: null,
         name: r'favoritesProvider',
@@ -133,12 +130,12 @@ final class FavoritesFamily extends $Family
 }
 
 @ProviderFor(isFavorite)
-final isFavoriteProvider = IsFavoriteFamily._();
+const isFavoriteProvider = IsFavoriteFamily._();
 
 final class IsFavoriteProvider
     extends $FunctionalProvider<AsyncValue<bool>, bool, Stream<bool>>
     with $FutureModifier<bool>, $StreamProvider<bool> {
-  IsFavoriteProvider._({
+  const IsFavoriteProvider._({
     required IsFavoriteFamily super.from,
     required (String, String) super.argument,
   }) : super(
@@ -181,11 +178,11 @@ final class IsFavoriteProvider
   }
 }
 
-String _$isFavoriteHash() => r'97624e8eec5fdadb8732fa5079c265d606152c2d';
+String _$isFavoriteHash() => r'e034c7de1b899db4b9740ecf6c49c6414bff24f6';
 
 final class IsFavoriteFamily extends $Family
     with $FunctionalFamilyOverride<Stream<bool>, (String, String)> {
-  IsFavoriteFamily._()
+  const IsFavoriteFamily._()
     : super(
         retry: null,
         name: r'isFavoriteProvider',
@@ -200,3 +197,6 @@ final class IsFavoriteFamily extends $Family
   @override
   String toString() => r'isFavoriteProvider';
 }
+
+// ignore_for_file: type=lint
+// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

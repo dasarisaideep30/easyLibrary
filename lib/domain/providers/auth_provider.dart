@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import '../../data/models/app_user.dart';
-import '../../data/repositories/firebase_auth_repository.dart';
-import '../../domain/repositories/auth_repository.dart';
+import 'package:easylib/data/models/app_user.dart';
+import 'package:easylib/data/repositories/firebase_auth_repository.dart';
+import 'package:easylib/domain/repositories/auth_repository.dart';
 
 part 'auth_provider.g.dart';
 

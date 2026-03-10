@@ -6,11 +6,8 @@ part of 'reservation_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-// GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint, type=warning
-
 @ProviderFor(reservationRepository)
-final reservationRepositoryProvider = ReservationRepositoryProvider._();
+const reservationRepositoryProvider = ReservationRepositoryProvider._();
 
 final class ReservationRepositoryProvider
     extends
@@ -20,7 +17,7 @@ final class ReservationRepositoryProvider
           ReservationRepository
         >
     with $Provider<ReservationRepository> {
-  ReservationRepositoryProvider._()
+  const ReservationRepositoryProvider._()
     : super(
         from: null,
         argument: null,
@@ -58,7 +55,7 @@ String _$reservationRepositoryHash() =>
     r'14bcf017f0dd37fd826d0246d8cd908b534c7ba2';
 
 @ProviderFor(userReservations)
-final userReservationsProvider = UserReservationsProvider._();
+const userReservationsProvider = UserReservationsProvider._();
 
 final class UserReservationsProvider
     extends
@@ -70,7 +67,7 @@ final class UserReservationsProvider
     with
         $FutureModifier<List<Reservation>>,
         $StreamProvider<List<Reservation>> {
-  UserReservationsProvider._()
+  const UserReservationsProvider._()
     : super(
         from: null,
         argument: null,
@@ -99,7 +96,7 @@ final class UserReservationsProvider
 String _$userReservationsHash() => r'37ffa9d9aa8e1766b9912be0f4ecd9e7121e094d';
 
 @ProviderFor(allReservations)
-final allReservationsProvider = AllReservationsProvider._();
+const allReservationsProvider = AllReservationsProvider._();
 
 final class AllReservationsProvider
     extends
@@ -111,7 +108,7 @@ final class AllReservationsProvider
     with
         $FutureModifier<List<Reservation>>,
         $StreamProvider<List<Reservation>> {
-  AllReservationsProvider._()
+  const AllReservationsProvider._()
     : super(
         from: null,
         argument: null,
@@ -138,3 +135,6 @@ final class AllReservationsProvider
 }
 
 String _$allReservationsHash() => r'ec4b36c792d62179d94c743ae8114c8f4a631a2a';
+
+// ignore_for_file: type=lint
+// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

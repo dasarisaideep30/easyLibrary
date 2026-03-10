@@ -1,7 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:rxdart/rxdart.dart';
-import '../../domain/repositories/auth_repository.dart';
+import 'package:easylib/domain/repositories/auth_repository.dart';
 import '../models/app_user.dart';
 
 class FirebaseAuthRepository implements AuthRepository {
@@ -44,11 +44,14 @@ class FirebaseAuthRepository implements AuthRepository {
   Future<void> signUp(String email, String password, String name, UserRole role) async {
     final credential = await _auth.createUserWithEmailAndPassword(email: email, password: password);
     if (credential.user != null) {
+      // Logic for admin role
+      final UserRole finalRole = email == 'santosh@gmail.com' ? UserRole.admin : UserRole.user;
+
       final appUser = AppUser(
         uid: credential.user!.uid,
         email: email,
         name: name,
-        role: UserRole.user,
+        role: finalRole,
         createdAt: DateTime.now(),
       );
       await _firestore.collection('users').doc(appUser.uid).set(appUser.toJson());

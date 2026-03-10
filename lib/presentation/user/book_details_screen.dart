@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uuid/uuid.dart';
-import '../../domain/providers/book_provider.dart';
-import '../../domain/providers/reservation_provider.dart';
-import '../../data/models/book.dart';
-import '../../data/models/reservation.dart';
-import '../../domain/providers/auth_provider.dart';
+import 'package:easylib/domain/providers/book_provider.dart';
+import 'package:easylib/domain/providers/reservation_provider.dart';
+import 'package:easylib/data/models/book.dart';
+import 'package:easylib/data/models/reservation.dart';
+import 'package:easylib/domain/providers/auth_provider.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../data/models/favorite.dart';
-import '../../domain/providers/favorite_provider.dart';
+import 'package:easylib/data/models/favorite.dart';
+import 'package:easylib/domain/providers/favorite_provider.dart';
 
 class BookDetailsScreen extends ConsumerWidget {
   final String bookId;
@@ -124,7 +124,7 @@ class BookDetailsScreen extends ConsumerWidget {
                               fontWeight: FontWeight.w900, 
                               color: Colors.white,
                               letterSpacing: -1,
-                            ),
+                            ).copyWith(inherit: true),
                           ),
                           const SizedBox(height: 12),
                           Text(
@@ -133,7 +133,7 @@ class BookDetailsScreen extends ConsumerWidget {
                               fontSize: 20, 
                               color: Colors.white.withOpacity(0.5),
                               fontWeight: FontWeight.w600,
-                            ),
+                            ).copyWith(inherit: true),
                           ),
                           const SizedBox(height: 40),
                           // Stats Bar
@@ -147,7 +147,7 @@ class BookDetailsScreen extends ConsumerWidget {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceAround,
                               children: [
-                                _StatItem(label: 'Pages', value: book.pages.toString()),
+                                 _StatItem(label: 'Copies', value: book.totalCopies.toString()),
                                 _StatDivider(),
                                 _StatItem(label: 'Category', value: book.category),
                                 _StatDivider(),

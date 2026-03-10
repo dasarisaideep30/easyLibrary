@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../domain/providers/borrow_provider.dart';
-import '../../domain/providers/reservation_provider.dart';
-import '../../domain/providers/book_provider.dart';
-import '../../data/models/book.dart';
-import 'widgets.dart';
+import 'package:easylib/domain/providers/borrow_provider.dart';
+import 'package:easylib/domain/providers/reservation_provider.dart';
+import 'package:easylib/domain/providers/book_provider.dart';
+import 'package:easylib/data/models/book.dart';
+import 'package:easylib/presentation/user/widgets.dart';
 
 class MyLibraryScreen extends ConsumerWidget {
   final VoidCallback? onBack;

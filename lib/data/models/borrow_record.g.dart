@@ -18,6 +18,8 @@ BorrowRecord _$BorrowRecordFromJson(Map<String, dynamic> json) => BorrowRecord(
     json['returnedAt'] as Timestamp?,
   ),
   status: $enumDecode(_$BorrowStatusEnumMap, json['status']),
+  fineAmount: (json['fineAmount'] as num?)?.toDouble() ?? 0.0,
+  isFinePaid: json['isFinePaid'] as bool? ?? false,
 );
 
 Map<String, dynamic> _$BorrowRecordToJson(
@@ -30,6 +32,8 @@ Map<String, dynamic> _$BorrowRecordToJson(
   'dueDate': const TimestampConverter().toJson(instance.dueDate),
   'returnedAt': const OptionalTimestampConverter().toJson(instance.returnedAt),
   'status': _$BorrowStatusEnumMap[instance.status]!,
+  'fineAmount': instance.fineAmount,
+  'isFinePaid': instance.isFinePaid,
 };
 
 const _$BorrowStatusEnumMap = {

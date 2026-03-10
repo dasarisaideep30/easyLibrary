@@ -6,16 +6,13 @@ part of 'book_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-// GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint, type=warning
-
 @ProviderFor(bookRepository)
-final bookRepositoryProvider = BookRepositoryProvider._();
+const bookRepositoryProvider = BookRepositoryProvider._();
 
 final class BookRepositoryProvider
     extends $FunctionalProvider<BookRepository, BookRepository, BookRepository>
     with $Provider<BookRepository> {
-  BookRepositoryProvider._()
+  const BookRepositoryProvider._()
     : super(
         from: null,
         argument: null,
@@ -48,10 +45,10 @@ final class BookRepositoryProvider
   }
 }
 
-String _$bookRepositoryHash() => r'cf36bcf6539e80db50108360b3a5dedc1e9a2172';
+String _$bookRepositoryHash() => r'2d6b255732c97ce4cb962a3574ec13458f780e4d';
 
 @ProviderFor(books)
-final booksProvider = BooksProvider._();
+const booksProvider = BooksProvider._();
 
 final class BooksProvider
     extends
@@ -61,7 +58,7 @@ final class BooksProvider
           Stream<List<Book>>
         >
     with $FutureModifier<List<Book>>, $StreamProvider<List<Book>> {
-  BooksProvider._()
+  const BooksProvider._()
     : super(
         from: null,
         argument: null,
@@ -89,12 +86,12 @@ final class BooksProvider
 String _$booksHash() => r'30f935d8c8e90832e405b9ebd77bec28f601608c';
 
 @ProviderFor(bookById)
-final bookByIdProvider = BookByIdFamily._();
+const bookByIdProvider = BookByIdFamily._();
 
 final class BookByIdProvider
     extends $FunctionalProvider<AsyncValue<Book?>, Book?, Stream<Book?>>
     with $FutureModifier<Book?>, $StreamProvider<Book?> {
-  BookByIdProvider._({
+  const BookByIdProvider._({
     required BookByIdFamily super.from,
     required String super.argument,
   }) : super(
@@ -141,7 +138,7 @@ String _$bookByIdHash() => r'689049ff196edfe95eb13a2eee4353a11c58e116';
 
 final class BookByIdFamily extends $Family
     with $FunctionalFamilyOverride<Stream<Book?>, String> {
-  BookByIdFamily._()
+  const BookByIdFamily._()
     : super(
         retry: null,
         name: r'bookByIdProvider',
@@ -156,3 +153,6 @@ final class BookByIdFamily extends $Family
   @override
   String toString() => r'bookByIdProvider';
 }
+
+// ignore_for_file: type=lint
+// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import '../../domain/repositories/reservation_repository.dart';
+import 'package:easylib/domain/repositories/reservation_repository.dart';
 import '../models/reservation.dart';
 
 class FirebaseReservationRepository implements ReservationRepository {

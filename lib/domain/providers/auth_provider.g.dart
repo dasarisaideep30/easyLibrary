@@ -6,16 +6,13 @@ part of 'auth_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-// GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint, type=warning
-
 @ProviderFor(authRepository)
-final authRepositoryProvider = AuthRepositoryProvider._();
+const authRepositoryProvider = AuthRepositoryProvider._();
 
 final class AuthRepositoryProvider
     extends $FunctionalProvider<AuthRepository, AuthRepository, AuthRepository>
     with $Provider<AuthRepository> {
-  AuthRepositoryProvider._()
+  const AuthRepositoryProvider._()
     : super(
         from: null,
         argument: null,
@@ -51,13 +48,13 @@ final class AuthRepositoryProvider
 String _$authRepositoryHash() => r'3a723e34e8f0950a5e5ba88000eacf0b61082153';
 
 @ProviderFor(authState)
-final authStateProvider = AuthStateProvider._();
+const authStateProvider = AuthStateProvider._();
 
 final class AuthStateProvider
     extends
         $FunctionalProvider<AsyncValue<AppUser?>, AppUser?, Stream<AppUser?>>
     with $FutureModifier<AppUser?>, $StreamProvider<AppUser?> {
-  AuthStateProvider._()
+  const AuthStateProvider._()
     : super(
         from: null,
         argument: null,
@@ -85,13 +82,13 @@ final class AuthStateProvider
 String _$authStateHash() => r'88541528062a7e2adfbc2e03ecfded5972e1ac1f';
 
 @ProviderFor(currentUser)
-final currentUserProvider = CurrentUserProvider._();
+const currentUserProvider = CurrentUserProvider._();
 
 final class CurrentUserProvider
     extends
         $FunctionalProvider<AsyncValue<AppUser?>, AppUser?, FutureOr<AppUser?>>
     with $FutureModifier<AppUser?>, $FutureProvider<AppUser?> {
-  CurrentUserProvider._()
+  const CurrentUserProvider._()
     : super(
         from: null,
         argument: null,
@@ -117,3 +114,6 @@ final class CurrentUserProvider
 }
 
 String _$currentUserHash() => r'79d2c6ffa9da6f506046f09fc1bd7886f5a566bc';
+
+// ignore_for_file: type=lint
+// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

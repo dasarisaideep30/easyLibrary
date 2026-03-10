@@ -1,10 +1,11 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../domain/providers/auth_provider.dart';
-import '../../domain/repositories/book_repository.dart';
+import 'package:easylib/domain/providers/auth_provider.dart';
+import 'package:easylib/domain/repositories/book_repository.dart';
 import '../models/book.dart';
 import '../models/borrow_record.dart';
 import '../models/app_user.dart';
+import 'package:easylib/core/constants.dart';
 
 class FirebaseBookRepository implements BookRepository {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
@@ -47,6 +48,7 @@ class FirebaseBookRepository implements BookRepository {
     return _firestore.collection('books').doc(id).delete();
   }
 
+  @override
   Future<void> issueBook({
     required String bookId,
     required String userId,
@@ -85,6 +87,7 @@ class FirebaseBookRepository implements BookRepository {
     });
   }
 
+  @override
   Future<void> returnIssuedBook({
     required String bookId,
     required String borrowRecordId,
@@ -96,8 +99,22 @@ class FirebaseBookRepository implements BookRepository {
       final bookSnap = await transaction.get(bookRef);
       if (!bookSnap.exists) throw Exception('Book not found.');
 
+      final borrowSnap = await transaction.get(borrowRef);
+      if (!borrowSnap.exists) throw Exception('Borrow record not found.');
+
       final book = Book.fromJson(bookSnap.data()!);
+      final borrowRecord = BorrowRecord.fromJson(borrowSnap.data()!);
+      
       final newAvailable = book.availableCopies + 1;
+      final now = DateTime.now();
+      
+      double fineAmount = 0.0;
+      if (now.isAfter(borrowRecord.dueDate)) {
+        final delayInDays = now.difference(borrowRecord.dueDate).inDays;
+        if (delayInDays > 0) {
+          fineAmount = delayInDays * AppConstants.dailyFineAmount;
+        }
+      }
 
       transaction.update(bookRef, {
         'availableCopies': newAvailable,
@@ -105,8 +122,9 @@ class FirebaseBookRepository implements BookRepository {
       });
 
       transaction.update(borrowRef, {
-        'returnedAt': Timestamp.fromDate(DateTime.now()),
+        'returnedAt': Timestamp.fromDate(now),
         'status': BorrowStatus.returned.name,
+        'fineAmount': fineAmount,
       });
     });
   }

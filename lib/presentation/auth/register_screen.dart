@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../domain/providers/auth_provider.dart';
-import '../../data/models/app_user.dart';
+import 'package:easylib/domain/providers/auth_provider.dart';
+import 'package:easylib/data/models/app_user.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class RegisterScreen extends ConsumerStatefulWidget {

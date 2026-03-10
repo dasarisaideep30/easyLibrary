@@ -1,6 +1,6 @@
 import 'package:json_annotation/json_annotation.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import '../../core/utils/timestamp_converter.dart';
+import 'package:easylib/core/utils/timestamp_converter.dart';
 
 part 'app_user.g.dart';
 

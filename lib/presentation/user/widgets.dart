@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../data/models/book.dart';
-import '../../domain/providers/book_provider.dart';
-import '../../domain/providers/borrow_provider.dart';
+import 'package:easylib/data/models/book.dart';
+import 'package:easylib/domain/providers/book_provider.dart';
+import 'package:easylib/domain/providers/borrow_provider.dart';
+
+import 'package:easylib/core/constants.dart';
 
 class BorrowTile extends ConsumerWidget {
   final String borrowId;
@@ -14,10 +16,26 @@ class BorrowTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final bookAsync = ref.watch(bookByIdProvider(bookId));
+    final isOverdue = DateTime.now().isAfter(dueDate);
+    double pendingFine = 0.0;
+    if (isOverdue) {
+      final days = DateTime.now().difference(dueDate).inDays;
+      if (days > 0) {
+        pendingFine = days * AppConstants.dailyFineAmount;
+      }
+    }
+
     return bookAsync.when(
       data: (book) => ListTile(
         title: Text(book?.title ?? 'Loading...', style: GoogleFonts.outfit(color: Colors.white, fontWeight: FontWeight.w600)),
-        subtitle: Text('Due: ${dueDate.toLocal().toString().split(' ')[0]}', style: GoogleFonts.outfit(color: Colors.white.withOpacity(0.5))),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Due: ${dueDate.toLocal().toString().split(' ')[0]}', style: GoogleFonts.outfit(color: Colors.white.withOpacity(0.5))),
+            if (pendingFine > 0)
+              Text('Pending Fine: \$${pendingFine.toStringAsFixed(2)}', style: GoogleFonts.outfit(color: Colors.redAccent, fontWeight: FontWeight.bold)),
+          ],
+        ),
         leading: ClipRRect(
           borderRadius: BorderRadius.circular(8),
           child: book?.coverUrl != null 
@@ -28,8 +46,8 @@ class BorrowTile extends ConsumerWidget {
           onPressed: () => _returnBook(context, ref, book!, borrowId),
           child: const Text('Return'),
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFF8B5CF6).withOpacity(0.2),
-            foregroundColor: const Color(0xFF8B5CF6),
+            backgroundColor: isOverdue ? Colors.red.withOpacity(0.2) : const Color(0xFF8B5CF6).withOpacity(0.2),
+            foregroundColor: isOverdue ? Colors.red : const Color(0xFF8B5CF6),
           ),
         ),
       ),
@@ -40,12 +58,9 @@ class BorrowTile extends ConsumerWidget {
 
   Future<void> _returnBook(BuildContext context, WidgetRef ref, Book book, String borrowId) async {
     try {
-      await ref.read(borrowRepositoryProvider).deleteBorrowRecord(borrowId);
-      await ref.read(bookRepositoryProvider).updateBook(
-        book.copyWith(
-          status: BookStatus.available,
-          availableCopies: book.availableCopies + 1,
-        ),
+      await ref.read(bookRepositoryProvider).returnIssuedBook(
+        bookId: book.id,
+        borrowRecordId: borrowId,
       );
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Book returned successfully!')));

@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../data/models/app_user.dart';
-import '../../data/models/book.dart';
-import '../../domain/providers/auth_provider.dart';
-import '../../domain/providers/book_provider.dart';
-import '../../domain/providers/borrow_provider.dart';
-import '../../domain/providers/reservation_provider.dart';
-import 'widgets.dart';
+import 'package:easylib/data/models/app_user.dart';
+import 'package:easylib/data/models/book.dart';
+import 'package:easylib/domain/providers/auth_provider.dart';
+import 'package:easylib/domain/providers/book_provider.dart';
+import 'package:easylib/domain/providers/borrow_provider.dart';
+import 'package:easylib/domain/providers/reservation_provider.dart';
+import 'package:easylib/presentation/user/widgets.dart';
 
 class UserHomeScreen extends ConsumerStatefulWidget {
   const UserHomeScreen({super.key});
@@ -55,7 +55,7 @@ class _UserHomeScreenState extends ConsumerState<UserHomeScreen> {
                   gradient: LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
-                    colors: [Color(0xFF8B5CF6), Color(0xFF4C1D95)],
+                    colors: [Color(0xFF8B5CF6), Color(0xFF06B6D4)],
                   ),
                 ),
                 child: Stack(
@@ -71,20 +71,21 @@ class _UserHomeScreenState extends ConsumerState<UserHomeScreen> {
                         children: [
                           const SizedBox(height: 40),
                           Text(
-                            'Discover Wisdom',
+                            'Digital Library',
                             style: GoogleFonts.outfit(
                               fontSize: 36,
                               fontWeight: FontWeight.w900,
                               color: Colors.white,
                               letterSpacing: -1,
-                            ),
+                            ).copyWith(inherit: true),
                           ),
                           Text(
-                            'The absolute best in literature',
+                            'Premium Knowledge Collection',
                             style: GoogleFonts.outfit(
                               fontSize: 16,
-                              color: Colors.white.withOpacity(0.7),
-                            ),
+                              color: Colors.white.withOpacity(0.75),
+                              fontWeight: FontWeight.w600,
+                            ).copyWith(inherit: true),
                           ),
                         ],
                       ),
@@ -277,14 +278,14 @@ class _LibraryContentState extends ConsumerState<_LibraryContent>
                 style: GoogleFonts.outfit(
                   fontSize: 36, fontWeight: FontWeight.w900,
                   color: Colors.white, letterSpacing: -1,
-                ),
+                ).copyWith(inherit: true),
               ),
               Text(
                 'Your personal reading hub',
                 style: GoogleFonts.outfit(
                   fontSize: 16, color: Colors.white.withOpacity(0.4),
                   fontWeight: FontWeight.w500,
-                ),
+                ).copyWith(inherit: true),
               ),
               const SizedBox(height: 32),
               TabBar(
@@ -405,39 +406,73 @@ class BookCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
-            child: Hero(
-              tag: book.id,
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(28),
-                  boxShadow: [
-                    BoxShadow(color: Colors.black.withOpacity(0.4), blurRadius: 20, offset: const Offset(0, 10)),
-                  ],
-                  image: book.coverUrl != null
-                      ? DecorationImage(image: NetworkImage(book.coverUrl!), fit: BoxFit.cover)
-                      : null,
-                  color: const Color(0xFF1E293B),
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(32),
+                boxShadow: [
+                  BoxShadow(
+                    color: const Color(0xFF8B5CF6).withOpacity(0.15),
+                    blurRadius: 30,
+                    offset: const Offset(0, 15),
+                  ),
+                ],
+                border: Border.all(color: Colors.white.withOpacity(0.1)),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(32),
+                child: Hero(
+                  tag: book.id,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      if (book.coverUrl != null)
+                        Image.network(book.coverUrl!, fit: BoxFit.cover)
+                      else
+                        Container(
+                          color: const Color(0xFF1E293B),
+                          child: Center(child: Icon(Icons.book_rounded, size: 50, color: Colors.white.withOpacity(0.1))),
+                        ),
+                      // Elegant gradient overlay
+                      Container(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              Colors.transparent,
+                              Colors.black.withOpacity(0.4),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-                child: book.coverUrl == null
-                    ? Center(child: Icon(Icons.book_rounded, size: 50, color: Colors.white.withOpacity(0.1)))
-                    : null,
               ),
             ),
           ),
           const SizedBox(height: 16),
-          Text(
-            book.title,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: GoogleFonts.outfit(fontWeight: FontWeight.w800, fontSize: 18, color: Colors.white),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  book.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.outfit(fontWeight: FontWeight.w800, fontSize: 18, color: Colors.white, letterSpacing: -0.5),
+                ),
+                Text(
+                  book.author,
+                  maxLines: 1,
+                  style: GoogleFonts.outfit(fontSize: 14, color: Colors.white.withOpacity(0.5), fontWeight: FontWeight.w500),
+                ),
+                const SizedBox(height: 12),
+                StatusBadge(status: book.status),
+              ],
+            ),
           ),
-          Text(
-            book.author,
-            maxLines: 1,
-            style: GoogleFonts.outfit(fontSize: 14, color: Colors.white.withOpacity(0.5), fontWeight: FontWeight.w500),
-          ),
-          const SizedBox(height: 8),
-          StatusBadge(status: book.status),
         ],
       ),
     );

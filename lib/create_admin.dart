@@ -1,8 +1,8 @@
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/widgets.dart';
-import 'package:library_app/data/repositories/firebase_auth_repository.dart';
-import 'package:library_app/data/models/app_user.dart';
+import 'package:easylib/data/repositories/firebase_auth_repository.dart';
+import 'package:easylib/data/models/app_user.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

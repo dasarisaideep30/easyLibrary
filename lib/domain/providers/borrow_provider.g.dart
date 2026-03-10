@@ -6,11 +6,8 @@ part of 'borrow_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-// GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint, type=warning
-
 @ProviderFor(borrowRepository)
-final borrowRepositoryProvider = BorrowRepositoryProvider._();
+const borrowRepositoryProvider = BorrowRepositoryProvider._();
 
 final class BorrowRepositoryProvider
     extends
@@ -20,7 +17,7 @@ final class BorrowRepositoryProvider
           BorrowRepository
         >
     with $Provider<BorrowRepository> {
-  BorrowRepositoryProvider._()
+  const BorrowRepositoryProvider._()
     : super(
         from: null,
         argument: null,
@@ -56,7 +53,7 @@ final class BorrowRepositoryProvider
 String _$borrowRepositoryHash() => r'd059db1dd385c16a93e553b7fd70c3fafe903f76';
 
 @ProviderFor(userBorrowHistory)
-final userBorrowHistoryProvider = UserBorrowHistoryProvider._();
+const userBorrowHistoryProvider = UserBorrowHistoryProvider._();
 
 final class UserBorrowHistoryProvider
     extends
@@ -68,7 +65,7 @@ final class UserBorrowHistoryProvider
     with
         $FutureModifier<List<BorrowRecord>>,
         $StreamProvider<List<BorrowRecord>> {
-  UserBorrowHistoryProvider._()
+  const UserBorrowHistoryProvider._()
     : super(
         from: null,
         argument: null,
@@ -97,7 +94,7 @@ final class UserBorrowHistoryProvider
 String _$userBorrowHistoryHash() => r'4076ed2b18355e859e334986756d45ada804acae';
 
 @ProviderFor(userActiveBorrows)
-final userActiveBorrowsProvider = UserActiveBorrowsProvider._();
+const userActiveBorrowsProvider = UserActiveBorrowsProvider._();
 
 final class UserActiveBorrowsProvider
     extends
@@ -109,7 +106,7 @@ final class UserActiveBorrowsProvider
     with
         $FutureModifier<List<BorrowRecord>>,
         $StreamProvider<List<BorrowRecord>> {
-  UserActiveBorrowsProvider._()
+  const UserActiveBorrowsProvider._()
     : super(
         from: null,
         argument: null,
@@ -138,7 +135,7 @@ final class UserActiveBorrowsProvider
 String _$userActiveBorrowsHash() => r'b29db86cf4daed1a742f30ccde865f8b06ec321e';
 
 @ProviderFor(allBorrowRecords)
-final allBorrowRecordsProvider = AllBorrowRecordsProvider._();
+const allBorrowRecordsProvider = AllBorrowRecordsProvider._();
 
 final class AllBorrowRecordsProvider
     extends
@@ -150,7 +147,7 @@ final class AllBorrowRecordsProvider
     with
         $FutureModifier<List<BorrowRecord>>,
         $StreamProvider<List<BorrowRecord>> {
-  AllBorrowRecordsProvider._()
+  const AllBorrowRecordsProvider._()
     : super(
         from: null,
         argument: null,
@@ -177,3 +174,6 @@ final class AllBorrowRecordsProvider
 }
 
 String _$allBorrowRecordsHash() => r'12cbdcca84eb782a71d6b3b88517f43e4cc2ba76';
+
+// ignore_for_file: type=lint
+// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

@@ -3,8 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../data/models/app_user.dart'; 
-import '../../domain/providers/auth_provider.dart';
+import 'package:easylib/data/models/app_user.dart'; 
+import 'package:easylib/domain/providers/auth_provider.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});

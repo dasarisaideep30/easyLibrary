@@ -1,4 +1,4 @@
-import '../../data/models/app_user.dart';
+import 'package:easylib/data/models/app_user.dart';
 
 abstract class AuthRepository {
   Stream<AppUser?> get authStateChanges;

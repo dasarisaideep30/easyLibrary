@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import '../../data/models/book.dart';
-import '../../data/repositories/firebase_book_repository.dart';
-import '../../domain/repositories/book_repository.dart';
+import 'package:easylib/data/models/book.dart';
+import 'package:easylib/data/repositories/firebase_book_repository.dart';
+import 'package:easylib/domain/repositories/book_repository.dart';
 
 part 'book_provider.g.dart';
 

@@ -6,8 +6,8 @@ class AppTheme {
   static const primaryColor = Color(0xFF8B5CF6); // Electric Violet
   static const accentColor = Color(0xFF06B6D4); // Cyan
   static const bgDark = Color(0xFF020617); // Deeper Slate
-  static const surfaceDark = Color(0xFF1E293B);
-  static const cardColor = Color(0xFF0F172A);
+  static const surfaceDark = Color(0xFF0F172A);
+  static const cardColor = Color(0xFF1E293B);
 
   static ThemeData get lightTheme {
     return ThemeData(
@@ -32,53 +32,57 @@ class AppTheme {
         brightness: Brightness.dark,
         primary: primaryColor,
         secondary: accentColor,
-        surface: cardColor,
+        surface: surfaceDark,
       ),
       textTheme: GoogleFonts.outfitTextTheme(ThemeData.dark().textTheme).copyWith(
-        displayLarge: GoogleFonts.outfit(fontWeight: FontWeight.w800, color: Colors.white),
+        displayLarge: GoogleFonts.outfit(fontWeight: FontWeight.w900, color: Colors.white, letterSpacing: -1),
         titleLarge: GoogleFonts.outfit(fontWeight: FontWeight.bold, color: Colors.white),
-        bodyMedium: GoogleFonts.outfit(color: Colors.white.withOpacity(0.8)),
+        bodyMedium: GoogleFonts.outfit(color: Colors.white.withOpacity(0.8), height: 1.5),
       ),
-      appBarTheme: const AppBarTheme(
+      appBarTheme: AppBarTheme(
         centerTitle: false,
-        backgroundColor: Colors.transparent,
+        backgroundColor: bgDark.withOpacity(0.8),
         elevation: 0,
+        scrolledUnderElevation: 0,
+        titleTextStyle: GoogleFonts.outfit(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.white),
       ),
       cardTheme: CardThemeData(
         elevation: 0,
         color: cardColor,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
-          side: BorderSide(color: Colors.white.withOpacity(0.05)),
+          borderRadius: BorderRadius.circular(32),
+          side: BorderSide(color: Colors.white.withOpacity(0.08)),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 32),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
           backgroundColor: primaryColor,
           foregroundColor: Colors.white,
-          elevation: 8,
-          shadowColor: primaryColor.withOpacity(0.4),
+          elevation: 12,
+          shadowColor: primaryColor.withOpacity(0.5),
+          textStyle: GoogleFonts.outfit(fontWeight: FontWeight.w700, fontSize: 16),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: Colors.white.withOpacity(0.05),
+        fillColor: Colors.white.withOpacity(0.03),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(20),
-          borderSide: BorderSide(color: Colors.white.withOpacity(0.1)),
+          borderRadius: BorderRadius.circular(24),
+          borderSide: BorderSide(color: Colors.white.withOpacity(0.08)),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(20),
-          borderSide: BorderSide(color: Colors.white.withOpacity(0.1)),
+          borderRadius: BorderRadius.circular(24),
+          borderSide: BorderSide(color: Colors.white.withOpacity(0.08)),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(24),
           borderSide: const BorderSide(color: primaryColor, width: 2),
         ),
-        labelStyle: TextStyle(color: Colors.white.withOpacity(0.5)),
-        prefixIconColor: Colors.white.withOpacity(0.5),
+        labelStyle: TextStyle(color: Colors.white.withOpacity(0.4)),
+        prefixIconColor: Colors.white.withOpacity(0.4),
+        contentPadding: const EdgeInsets.all(24),
       ),
     );
   }

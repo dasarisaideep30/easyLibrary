@@ -1,4 +1,4 @@
-import '../../data/models/reservation.dart';
+import 'package:easylib/data/models/reservation.dart';
 
 abstract class ReservationRepository {
   Stream<List<Reservation>> getReservations(String userId);
